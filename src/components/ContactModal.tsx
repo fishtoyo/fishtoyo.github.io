@@ -55,7 +55,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({ onClose }) => {
         <div className="flex flex-col gap-4 mt-8">
           <a href="mailto:fishtoyo@gmail.com" className="block w-full py-4 bg-white text-[#082642] border-2 border-[#082642] text-[22px] font-bold text-center rounded-[6px] hover:bg-[#082642] hover:text-white hover:scale-105 transition-all duration-300 shadow-sm">Gmail</a>
           <a href="https://www.linkedin.com/in/fishtoyo" target="_blank" rel="noreferrer" className="block w-full py-4 bg-white text-[#082642] border-2 border-[#082642] text-[22px] font-bold text-center rounded-[6px] hover:bg-[#082642] hover:text-white hover:scale-105 transition-all duration-300 shadow-sm">LinkedIn</a>
+          {/* 暫時隱藏 Facebook
           <a href="https://facebook.com/fishtoyo/" target="_blank" rel="noreferrer" className="block w-full py-4 bg-white text-[#082642] border-2 border-[#082642] text-[22px] font-bold text-center rounded-[6px] hover:bg-[#082642] hover:text-white hover:scale-105 transition-all duration-300 shadow-sm">Facebook</a>
+          */}
         </div>
       </motion.div>
     </motion.div>
