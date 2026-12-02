@@ -11,10 +11,9 @@ interface WorksSectionProps extends SectionProps {
   lang: 'en' | 'zh';
   handleCategoryChange: (category: WorksCategory) => void;
   filterCategory: WorksCategory;
-  thumbWidthRatio: number;
-  trackRef: React.RefObject<HTMLDivElement | null>;
-  handleScrollDrag: (e: React.PointerEvent<HTMLDivElement>) => void;
-  scrollProgress: number;
+  pageCount: number;
+  activePage: number;
+  goToPage: (page: number) => void;
 }
 
 // 分類按鈕：對應作品資料的 category（client 客戶專案、side 個人專案、tool 小工具）
@@ -28,7 +27,7 @@ const CATEGORIES: Array<{ key: WorksCategory; en: string; zh: string }> = [
 // 4. 精選與實驗室（Selected & Lab）區塊
 export const WorksSection = ({
   isHorizontal, t, worksRef, filteredWorks, handleProjectClick, isMobile, lang,
-  handleCategoryChange, filterCategory, thumbWidthRatio, trackRef, handleScrollDrag, scrollProgress,
+  handleCategoryChange, filterCategory, pageCount, activePage, goToPage,
 }: WorksSectionProps) => (
   <div className={sectionWrapperClass(isHorizontal)}>
     <section
@@ -114,26 +113,21 @@ export const WorksSection = ({
           ))}
         </div>
 
-        {/* 全裝置共用：自訂橫向拖曳捲軸 */}
-        {filteredWorks.length > 0 && thumbWidthRatio < 1 && (
-          <div
-            ref={trackRef}
-            className="absolute left-1/2 -translate-x-1/2 bottom-6 lg:bottom-10 w-30 h-2 bg-white rounded-full p-0.5 flex items-center touch-none cursor-pointer"
-            onPointerDown={(e) => {
-              e.currentTarget.setPointerCapture(e.pointerId); // 鎖定游標避免拖曳時意外滑出範圍
-              handleScrollDrag(e);
-            }}
-            onPointerMove={(e) => {
-              if (e.buttons > 0) handleScrollDrag(e); // 拖曳中同步連動
-            }}
-          >
-            <div
-              className="h-full bg-[#009BD0] rounded-full shadow-sm pointer-events-none"
-              style={{
-                width: `${thumbWidthRatio * 100}%`,
-                transform: `translateX(${scrollProgress * ((1 - thumbWidthRatio) * 100 / thumbWidthRatio)}%)`
-              }}
-            />
+        {/* 分頁圓點：一頁一個點，點擊切換 */}
+        {pageCount > 1 && (
+          <div className="absolute left-1/2 -translate-x-1/2 bottom-6 lg:bottom-10 flex items-center gap-1">
+            {Array.from({ length: pageCount }, (_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => goToPage(i)}
+                aria-label={lang === 'en' ? `Page ${i + 1}` : `第 ${i + 1} 頁`}
+                aria-current={i === activePage ? 'true' : undefined}
+                className="grid place-items-center w-6 h-6 cursor-pointer"
+              >
+                <span className={`block w-2.5 h-2.5 rounded-full transition-colors ${i === activePage ? 'bg-white' : 'bg-white/40 hover:bg-white/70'}`} />
+              </button>
+            ))}
           </div>
         )}
       </div>

@@ -47,11 +47,11 @@ export interface ProjectItem {
   };
 }
 
-// 定義專案列表與模式
+// 作品列表（依此順序顯示）：單字英雄、Wave EIP、企業形象官網、大型 B2B 專案、CSS 三角形產生器
 export const worksList: ProjectItem[] = [
   project01,
-  project02,
+  project05,
   project03,
-  project04,
-  project05
+  project02,
+  project04
 ];

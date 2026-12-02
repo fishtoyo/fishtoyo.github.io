@@ -88,10 +88,9 @@ function App() {
   // 作品分類篩選
   const [filterCategory, setFilterCategory] = useState<WorksCategory>('all');
 
-  // 橫向捲軸拖曳狀態
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [thumbWidthRatio, setThumbWidthRatio] = useState(1);
-  const trackRef = useRef<HTMLDivElement>(null);
+  // 作品分頁圓點狀態
+  const [pageCount, setPageCount] = useState(1);
+  const [activePage, setActivePage] = useState(0);
 
   // 全域 Scroll 滑鼠視窗狀態
   const [showScrollMouse, setShowScrollMouse] = useState(false);
@@ -210,32 +209,34 @@ function App() {
     };
   }, [isHorizontal]);
 
-  // 監聽滾動以更新捲軸進度條與寬度
+  // 作品分頁圓點：依目前一頁可顯示幾張卡片計算頁數，捲動時更新目前頁
+  const getPerView = () => {
+    const el = worksRef.current
+    const card = el?.firstElementChild as HTMLElement | null
+    if (!el || !card) return 1
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0
+    return Math.max(1, Math.round((el.clientWidth + gap) / (card.offsetWidth + gap)))
+  }
   useEffect(() => {
-    const checkScroll = () => {
-      if (worksRef.current) {
-        const { scrollLeft, scrollWidth, clientWidth } = worksRef.current;
-        if (scrollWidth > clientWidth) {
-          setThumbWidthRatio(Math.max(0.1, clientWidth / scrollWidth)); // 確保捲動條至少有 10% 寬度
-          setScrollProgress(scrollLeft / (scrollWidth - clientWidth));
-        } else {
-          setThumbWidthRatio(1);
-          setScrollProgress(0);
-        }
-      }
-    };
-
-    checkScroll(); // 初始化檢查
-    const currentRef = worksRef.current;
-    if (currentRef) {
-      currentRef.addEventListener('scroll', checkScroll);
-      window.addEventListener('resize', checkScroll);
+    const el = worksRef.current
+    if (!el) return
+    const update = () => {
+      const perView = getPerView()
+      const count = Math.ceil(el.children.length / perView)
+      setPageCount(count)
+      const max = el.scrollWidth - el.clientWidth
+      if (max <= 1) { setActivePage(0); return }
+      if (el.scrollLeft >= max - 2) { setActivePage(count - 1); return } // 捲到底就是最後一頁
+      const card = el.firstElementChild as HTMLElement
+      const gap = parseFloat(getComputedStyle(el).columnGap) || 0
+      const index = Math.round(el.scrollLeft / (card.offsetWidth + gap))
+      setActivePage(Math.min(count - 1, Math.floor(index / perView)))
     }
-    return () => {
-      if (currentRef) currentRef.removeEventListener('scroll', checkScroll);
-      window.removeEventListener('resize', checkScroll);
-    };
-  }, [filterCategory]); // 切換分類後作品數量改變，需重新計算捲軸
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => { el.removeEventListener('scroll', update); window.removeEventListener('resize', update) }
+  }, [filterCategory]); // 切換分類後作品數量改變，需重新計算頁數
 
   // 當語系切換時，同步更新網址列的參數，這樣複製網址分享時也能保有語系狀態
   useEffect(() => {
@@ -305,24 +306,12 @@ function App() {
     worksRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
   };
 
-  // 處理橫式捲軸的拖曳與點擊連動
-  const handleScrollDrag = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!trackRef.current || !worksRef.current) return;
-    const trackRect = trackRef.current.getBoundingClientRect();
-    const thumbWidth = trackRect.width * thumbWidthRatio;
-    const pointerX = e.clientX - trackRect.left;
-    
-    // 將滑鼠 X 座標轉換為 0~1 的進度比例，並扣除半個滾動條的寬度讓滑鼠保持在置中位置
-    let progress = (pointerX - thumbWidth / 2) / (trackRect.width - thumbWidth);
-    progress = Math.max(0, Math.min(1, progress));
-
-    const { scrollWidth, clientWidth } = worksRef.current;
-    const maxScroll = scrollWidth - clientWidth;
-    
-    // 判斷當前是「拖曳中」還是「單次點擊」
-    const isDragging = e.type === 'pointermove';
-    // 點擊時給予平滑過場，拖曳時保持即時跟手
-    worksRef.current.scrollTo({ left: progress * maxScroll, behavior: isDragging ? 'auto' : 'smooth' });
+  // 點圓點：捲到該頁第一張卡片
+  const goToPage = (page: number) => {
+    const el = worksRef.current
+    if (!el) return
+    const card = el.children[page * getPerView()] as HTMLElement | undefined
+    if (card) el.scrollTo({ left: card.offsetLeft - (el.firstElementChild as HTMLElement).offsetLeft, behavior: 'smooth' })
   };
 
   // 計算滑鼠在 Scroll 圖示上的位移
@@ -415,10 +404,9 @@ function App() {
           lang={lang}
           handleCategoryChange={handleCategoryChange}
           filterCategory={filterCategory}
-          thumbWidthRatio={thumbWidthRatio}
-          trackRef={trackRef}
-          handleScrollDrag={handleScrollDrag}
-          scrollProgress={scrollProgress}
+          pageCount={pageCount}
+          activePage={activePage}
+          goToPage={goToPage}
         />
         <ArchiveSection isHorizontal={isHorizontal} t={t} lang={lang} />
       </main>
