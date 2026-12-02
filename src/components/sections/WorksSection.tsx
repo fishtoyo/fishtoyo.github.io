@@ -1,7 +1,7 @@
 import type { ProjectItem } from '../../data/projects';
 import { sectionWrapperClass, type SectionProps } from './types';
 
-export type WorksCategory = 'all' | 'websites' | 'tools';
+export type WorksCategory = 'all' | 'client' | 'side' | 'tool';
 
 interface WorksSectionProps extends SectionProps {
   worksRef: React.RefObject<HTMLDivElement | null>;
@@ -17,14 +17,15 @@ interface WorksSectionProps extends SectionProps {
   scrollProgress: number;
 }
 
-// 分類按鈕：精選作品＝case-study、小工具＝code-demo
+// 分類按鈕：對應作品資料的 category（client 客戶專案、side 個人專案、tool 小工具）
 const CATEGORIES: Array<{ key: WorksCategory; en: string; zh: string }> = [
   { key: 'all', en: 'All', zh: '全部' },
-  { key: 'websites', en: 'Websites', zh: '精選作品' },
-  { key: 'tools', en: 'Tools', zh: '小工具' },
+  { key: 'client', en: 'Client Work', zh: '客戶專案' },
+  { key: 'side', en: 'Side Projects', zh: '個人專案' },
+  { key: 'tool', en: 'Tools', zh: '小工具' },
 ];
 
-// 4. Selected Works 區塊
+// 4. 精選與實驗室（Selected & Lab）區塊
 export const WorksSection = ({
   isHorizontal, t, worksRef, filteredWorks, handleProjectClick, isMobile, lang,
   handleCategoryChange, filterCategory, thumbWidthRatio, trackRef, handleScrollDrag, scrollProgress,

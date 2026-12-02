@@ -3,9 +3,13 @@ import { project01 } from './projects/project01';
 import { project02 } from './projects/project02';
 import { project03 } from './projects/project03';
 import { project04 } from './projects/project04';
+import { project05 } from './projects/project05';
 
 // 定義專案支援的兩種模式
 export type ProjectMode = 'case-study' | 'code-demo';
+
+// 作品分類（精選與實驗室的篩選鈕）：client 客戶專案、side 個人專案、tool 小工具
+export type ProjectCategory = 'client' | 'side' | 'tool';
 
 export interface ProjectTranslations {
   title: string;
@@ -24,6 +28,7 @@ export interface ProjectSlide {
 export interface ProjectItem {
   id: number;
   mode: ProjectMode;
+  category: ProjectCategory;
   coverImage: string; // 列表顯示的封面路徑 (支援圖片或 .mp4 影片)
   link?: string; // 只作紀錄，網站上不顯示也不連結
   caseStudyList?: ProjectSlide[]; // 模式 2 專用：圖文輪播的媒體與描述列表
@@ -47,5 +52,6 @@ export const worksList: ProjectItem[] = [
   project01,
   project02,
   project03,
-  project04
+  project04,
+  project05
 ];

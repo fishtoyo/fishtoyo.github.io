@@ -3,6 +3,7 @@ import type { ProjectItem } from '../projects';
 export const project01: ProjectItem = {
   id: 1, 
   mode: 'case-study',
+  category: 'side',
   link: 'https://www.wordhero.tw',
   coverImage: '/assets/videos/project01.mp4',
   caseStudyList: [

@@ -148,7 +148,7 @@ function App() {
 
       const target = e.target as HTMLElement;
       
-      // 2. 避免干擾已經有橫向滾動的內部區塊 (例如 Selected Works 的作品列表)
+      // 2. 避免干擾已經有橫向滾動的內部區塊 (例如精選與實驗室的作品列表)
       const scrollContainer = target.closest('.overflow-x-auto');
       if (scrollContainer && scrollContainer.scrollWidth > scrollContainer.clientWidth) {
         // 如果使用者用一般滑鼠「上下滾動」(deltaY)，我們幫他轉換成這個容器的「左右滾動」
@@ -296,13 +296,8 @@ function App() {
     setActiveProject(project);
   };
 
-  // 依分類篩選作品：精選作品＝case-study、小工具＝code-demo
-  const filteredWorks = worksList.filter((work) => {
-    if (filterCategory === 'all') return true;
-    if (filterCategory === 'websites') return work.mode === 'case-study';
-    if (filterCategory === 'tools') return work.mode === 'code-demo';
-    return true;
-  });
+  // 依分類篩選作品（全部／客戶專案／個人專案／小工具）
+  const filteredWorks = worksList.filter((work) => filterCategory === 'all' || work.category === filterCategory);
 
   // 切換分類時，作品列表捲回最前面
   const handleCategoryChange = (category: WorksCategory) => {

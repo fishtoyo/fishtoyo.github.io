@@ -4,6 +4,7 @@ import { CssTriangleGenerator } from '../../components/CssTriangleGenerator';
 export const project04: ProjectItem = {
   id: 4,
   mode: 'code-demo',
+  category: 'tool',
   coverImage: '/assets/videos/project04.mp4',
   codeDemo: {
     html: `<!-- 

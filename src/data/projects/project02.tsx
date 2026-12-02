@@ -3,6 +3,7 @@ import type { ProjectItem } from '../projects';
 export const project02: ProjectItem = {
   id: 2, 
   mode: 'case-study',
+  category: 'client',
   coverImage: '/assets/works/02.png',
   link: 'https://www.taiwanbm.com.tw',
   caseStudyList: [

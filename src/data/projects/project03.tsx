@@ -3,6 +3,7 @@ import type { ProjectItem } from '../projects';
 export const project03: ProjectItem = {
   id: 3,
   mode: 'case-study',
+  category: 'client',
   coverImage: '/assets/videos/project03.mp4',
   caseStudyList: [
     {
