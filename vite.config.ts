@@ -10,8 +10,9 @@ const stripCaseUrls = (): Plugin => ({
   enforce: 'pre',
   transform(code, id) {
     if (!id.split('?')[0].endsWith('/src/data/cases.json')) return
-    const list = JSON.parse(code) as Array<{ id: string; title: string }>
-    return { code: JSON.stringify(list.map(({ id, title }) => ({ id, title }))), map: null }
+    const list = JSON.parse(code) as Array<{ id: string; title: string; status?: string }>
+    // 只留編號、名稱與狀態（status: "wip" 為進行中），網址不打包
+    return { code: JSON.stringify(list.map(({ id, title, status }) => (status ? { id, title, status } : { id, title }))), map: null }
   },
 })
 

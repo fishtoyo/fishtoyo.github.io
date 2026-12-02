@@ -4,6 +4,7 @@ import cases from '../data/cases.json'
 interface CaseItem {
   id: string
   title: string
+  status?: string // "wip"：進行中，截圖霧化並標示
 }
 
 type Lang = 'en' | 'zh'
@@ -17,6 +18,7 @@ const TEXT = {
     search: 'Search projects',
     empty: 'No matching projects.',
     confidential: 'Confidential',
+    wip: 'In progress',
   },
   zh: {
     back: '回履歷',
@@ -26,6 +28,7 @@ const TEXT = {
     search: '搜尋作品名稱',
     empty: '找不到符合的作品。',
     confidential: '暫不公開',
+    wip: '進行中',
   },
 } as const
 
@@ -45,9 +48,14 @@ function CaseCard({ item, lang }: { item: CaseItem; lang: Lang }) {
           alt={title}
           loading="lazy"
           draggable={false}
-          className="absolute inset-0 w-full h-full object-cover"
+          className={`absolute inset-0 w-full h-full object-cover${item.status === 'wip' ? ' blur-[6px] scale-110' : ''}`}
           onError={(e) => { e.currentTarget.src = '/assets/cases/default.png' }}
         />
+        {item.status === 'wip' && (
+          <div className="absolute inset-0 grid place-items-center bg-white/35">
+            <span className="px-4 py-1.5 rounded-full bg-[#082642]/85 text-white text-[14px] font-bold tracking-wider">{TEXT[lang].wip}</span>
+          </div>
+        )}
       </div>
       <div className="px-1">
         <p className="font-bold text-[13px] text-white/50 tabular-nums">No.{item.id}</p>
