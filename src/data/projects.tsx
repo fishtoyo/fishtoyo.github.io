@@ -4,6 +4,7 @@ import { project02 } from './projects/project02';
 import { project03 } from './projects/project03';
 import { project04 } from './projects/project04';
 import { project05 } from './projects/project05';
+import { project06 } from './projects/project06';
 
 // 定義專案支援的兩種模式
 export type ProjectMode = 'case-study' | 'code-demo';
@@ -47,10 +48,11 @@ export interface ProjectItem {
   };
 }
 
-// 作品列表（依此順序顯示）：單字英雄、Wave EIP、企業形象官網、大型 B2B 專案、CSS 三角形產生器
+// 作品列表（依此順序顯示）：單字英雄、Wave EIP、Pulsar 滑鼠驅動、企業形象官網、大型 B2B 專案、CSS 三角形產生器
 export const worksList: ProjectItem[] = [
   project01,
   project05,
+  project06,
   project03,
   project02,
   project04
