@@ -10,20 +10,20 @@
   "about": {
     "title": "About",
     "info": [
-      "16 Years of Coding",
-      "12 Years Remote (including)",
+      "16 Years in Frontend",
+      "12 Years Fully Remote",
       "300+ Projects"
     ],
-    "desc": "Hello, I’m Fish, a Frontend Developer with 16 years of experience, based in Taichung, Taiwan—and I’ve been working remotely for the last 12 of them. I’m passionate about translating stunning designs into 1:1 pixel-perfect reality. With over 300 projects under my belt, I’ve mastered the art of building modular components that are not just reusable, but highly scalable down the line.<br /><br />In the future, I hope to contribute my expertise to large-scale projects and help bring complex, high-impact web applications to life."
+    "desc": "Hello, I’m Fish, a Frontend Developer based in Taichung, Taiwan, with 16 years of experience—12 of them fully remote—and 300+ brand, corporate and e-commerce sites delivered. UI implementation is my core: I care about pixel-perfect fidelity, responsive layouts and load performance. I speak the language of designers and understand backend logic, which makes me a reliable bridge between design and engineering. Before building, I check that features and user flows make sense, and raise design–logic conflicts early.<br /><br />In the future, I hope to contribute my expertise to large-scale projects and help bring complex, high-impact web applications to life."
   },
   "skills": {
     "title": "Core Skills",
     "features": [
-      "Highly Trustworthy",
-      "Detail & Responsible",
-      "Remote Autonomy"
+      "Self-Disciplined",
+      "On Track & On Time",
+      "Smooth Cross-Team Communication"
     ],
-    "desc": "HTML / CSS / SCSS / RWD / 1:1 Pixel-Perfect / Tailwind CSS / JavaScript / TypeScript / jQuery / GSAP / Vue / React / Figma / Photoshop / Illustrator / Wireframe / UI Design / SEO / Cross-Browser Compatibility / Performance Optimization"
+    "desc": "HTML / CSS / SCSS / RWD / 1:1 Pixel-Perfect / JavaScript / TypeScript / jQuery / Vue 3 / Pinia / React / Vite / GSAP / Tailwind CSS / Bootstrap / i18n / WebHID / Figma / Photoshop / Illustrator / Wireframe / UI Design / SEO / Cross-Browser Compatibility / Performance Optimization / AI-Assisted Development (Claude, Gemini)"
   },
   "works": {
     "title": "Selected & Lab"

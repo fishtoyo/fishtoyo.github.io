@@ -50,7 +50,7 @@ export interface ProjectItem {
   };
 }
 
-// 作品列表（依此順序顯示）：單字英雄、Wave EIP、物忘我、EngIsle、Pulsar 滑鼠驅動、企業形象官網、大型 B2B 專案、CSS 三角形產生器
+// 作品列表（依此順序顯示）：單字英雄、Wave EIP、物忘我、EngIsle、電競滑鼠驅動、企業形象官網、大型 B2B 專案、CSS 三角形產生器
 export const worksList: ProjectItem[] = [
   project01,
   project05,
